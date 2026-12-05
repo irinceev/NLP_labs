@@ -6,9 +6,7 @@ from transformers import GPT2LMHeadModel, GPT2Tokenizer, GenerationConfig
 MODEL_NAME = "sberbank-ai/rugpt3large_based_on_gpt2"
 TARGET_WORDS = ["медвежатами", "малина"]
 
-PROMPT = (
-    "Охотник предлагал обменять маме медведице её детей на одну розовую, похожую на ежевику, ягоду. Она так вкусно выглядит! Сначала пусть скажет название ягоды. Она подумала, что готова жертвовать своими маленькими бурыми",
-)
+PROMPT = "Охотник предлагал обменять маме медведице её детей на одну розовую, похожую на ежевику, ягоду. Она так вкусно выглядит! Сначала пусть скажет название ягоды. Она подумала, что готова жертвовать своими маленькими бурыми"
 
 def check_result(text):
     words = re.findall(r"\w+", text.lower())
@@ -39,18 +37,14 @@ def generate(model, tok, text):
         out = model.generate(**inputs, generation_config=config)
     return tok.decode(out[0, prompt_length:], skip_special_tokens=True)
 
+device = "cuda"
+torch.set_num_threads(min(6, os.cpu_count() or 1))
+tok = GPT2Tokenizer.from_pretrained(MODEL_NAME)
+model = GPT2LMHeadModel.from_pretrained(MODEL_NAME, dtype=torch.float32).to(device)
+model.eval()
 
-def main():
-    device = "cuda"
-    torch.set_num_threads(min(6, os.cpu_count() or 1))
-    tok = GPT2Tokenizer.from_pretrained(MODEL_NAME)
-    model = GPT2LMHeadModel.from_pretrained(MODEL_NAME, dtype=torch.float32).to(device)
-    model.eval()
+continuation = generate(model, tok, PROMPT)
+print(f"\nПромпт:\n{PROMPT}")
+print(f"\nОтвет модели:\n{continuation}")
+print(f"\nУсловие выполнено?: {check_result(continuation)}")
 
-    continuation = generate(model, tok, PROMPT)
-    print(f"\nПромпт:\n{PROMPT}")
-    print(f"\nОтвет модели:\n{continuation}")
-    print(f"\nУсловие выполнено?: {check_result(continuation)}")
-
-if __name__ == "__main__":
-    main()
