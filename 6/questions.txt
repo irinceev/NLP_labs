@@ -1,0 +1,4 @@
+What is the capital of Poland?
+Use fetchURL to open https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/ and tell me the main heading of the page.
+Use fetchURL to open https://i.pinimg.com/474x/4b/b3/14/4bb314d777e374f4a079333fbfaa689d.jpg and describe what the tool's return shows.
+/exit

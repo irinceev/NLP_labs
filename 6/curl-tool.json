@@ -1,0 +1,19 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "messages": [{"role": "user", "content": "Use fetchURL to open https://news.microsoft.com/source/2026/12/02/microsoft-announces-quarterly-dividend-30/ and tell me the main heading of the page."}],
+  "tools": [{
+    "type": "function",
+    "function": {
+      "name": "fetchURL",
+      "description": "Downloads a web page by URL and returns its text.",
+      "parameters": {
+        "type": "object",
+        "properties": {"url": {"type": "string", "description": "Full page address"}},
+        "required": ["url"]
+      }
+    }
+  }],
+  "tool_choice": "required",
+  "temperature": 0,
+  "max_tokens": 128
+}
